@@ -1,6 +1,6 @@
 ﻿// A simple calculator application that get three input from user and ask if the user want to do another calculation. Either "Yes" or "No".
 
-Console.Write("Welcome to the simple calculator!\n");
+/*Console.Write("Welcome to the simple calculator!\n");
 Console.Write("Enter first number: ");
 double num1 = Convert.ToDouble(Console.ReadLine());
 Console.Write("Enter your operator (+, -, *, /, %):");
@@ -47,4 +47,64 @@ if (response.Equals("Yes", StringComparison.OrdinalIgnoreCase))
 else
 {
     Console.WriteLine("Thank you for using the calculator. Goodbye!");
+}*/
+
+// A simple calculator application that get three input from user and ask if the user want to do another calculation. Either "Yes" or "No". Using functions and also try to handle an exception.
+
+Calculator();
+
+void Calculator()
+{
+    Console.Write("Welcome to my simple calculator app!\n");
+
+    bool flag = true;
+
+    do
+    {
+        try
+        {
+            Console.Write("Enter your first operand: ");
+            double firstOperand = Convert.ToDouble(Console.ReadLine()!);
+
+            Console.Write("Enter your operator: ");
+            string op = Console.ReadLine()!;
+
+            Console.Write("Enter your second operand: ");
+            double secondOperand = Convert.ToDouble(Console.ReadLine()!);
+
+            double result = CalculateEngine(firstOperand, op, secondOperand);
+            Console.WriteLine($"Result: {firstOperand} {op} {secondOperand} = {result}");
+
+            Console.Write("Do you want to perform another calculation? (Yes/No): ");
+
+            if (Console.ReadLine()!.Trim().ToLower() != "yes")
+            {
+                flag = false;
+            }
+        }
+        catch (FormatException ex)
+        {
+            Console.WriteLine($"Error: {ex.Message}. Please enter a valid number.");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error: {ex.Message}.");
+        }
+    
+    } while (flag);
+}  
+
+double CalculateEngine(double argOperand1, string argOp, double argOperand2)
+{
+    double result = argOp switch
+    {
+        "+" => argOperand1 + argOperand2,
+        "-" => argOperand1 - argOperand2,
+        "*" => argOperand1 * argOperand2,
+        "/" => argOperand1 / argOperand2,
+        "%" => argOperand1 % argOperand2,
+        _ => throw new InvalidOperationException("Invalid operator"),
+    };
+
+    return result;
 }
